@@ -1,0 +1,232 @@
+/* =========================================================
+   Premium Animation Enhancements
+   Subtle shared motion layer for Myanmar Explorer.
+   This file does not change layout, colors, typography, or branding.
+   ========================================================= */
+
+:root {
+    --motion-fast: 180ms;
+    --motion-base: 320ms;
+    --motion-slow: 640ms;
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --motion-lift: 8px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--motion-slow) var(--motion-ease), transform var(--motion-slow) var(--motion-ease);
+}
+
+body.site-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.navbar,
+nav {
+    transition: background-color var(--motion-base) ease, box-shadow var(--motion-base) ease, transform var(--motion-base) var(--motion-ease);
+    will-change: transform;
+}
+
+body.nav-is-scrolled .navbar,
+body.nav-is-scrolled nav {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.26);
+}
+
+.navbar a,
+nav a,
+.lang-toggle a,
+.back-btn a,
+button,
+.button,
+.btn,
+.book-btn,
+.cta-btn,
+.hero-btn,
+.booking-btn,
+.submit-btn,
+input[type="submit"] {
+    transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) ease, opacity var(--motion-fast) ease, color var(--motion-fast) ease, background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
+}
+
+.navbar a:hover,
+nav a:hover,
+.lang-toggle a:hover,
+.back-btn a:hover,
+button:hover,
+.button:hover,
+.btn:hover,
+.book-btn:hover,
+.cta-btn:hover,
+.hero-btn:hover,
+.booking-btn:hover,
+.submit-btn:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+
+button:active,
+.button:active,
+.btn:active,
+.book-btn:active,
+.cta-btn:active,
+.hero-btn:active,
+.booking-btn:active,
+.submit-btn:active,
+input[type="submit"]:active {
+    transform: translateY(0) scale(0.98);
+}
+
+:is(a, button, input, textarea, select):focus-visible {
+    outline: 3px solid rgba(245, 184, 75, 0.72);
+    outline-offset: 4px;
+}
+
+img,
+video {
+    transition: transform var(--motion-slow) var(--motion-ease), filter var(--motion-slow) ease, opacity var(--motion-base) ease;
+}
+
+.place-card,
+.card,
+.food-card,
+.food-detail-card,
+.destination-card,
+.transport-card,
+.route-card,
+.info-card,
+.culture-card,
+.gallery-item,
+.feature-card,
+.booking-card,
+.payment-card,
+.service-card,
+.team-card,
+.timeline-item,
+section article,
+.places-grid > *,
+.Bagan-grid > *,
+.ကျိုက်ထီးရိုး-grid > *,
+.အင်းလေး-grid > *,
+.ကလော-grid > *,
+.Mandalay-grid > *,
+.Ngapali-grid > * {
+    transition: transform var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) ease, opacity var(--motion-base) ease;
+    will-change: transform;
+}
+
+.place-card:hover,
+.card:hover,
+.food-card:hover,
+.food-detail-card:hover,
+.destination-card:hover,
+.transport-card:hover,
+.route-card:hover,
+.info-card:hover,
+.culture-card:hover,
+.gallery-item:hover,
+.feature-card:hover,
+.booking-card:hover,
+.payment-card:hover,
+.service-card:hover,
+.team-card:hover,
+.places-grid > *:hover,
+.Bagan-grid > *:hover,
+.ကျိုက်ထီးရိုး-grid > *:hover,
+.အင်းလေး-grid > *:hover,
+.ကလော-grid > *:hover,
+.Mandalay-grid > *:hover,
+.Ngapali-grid > *:hover {
+    transform: translateY(calc(var(--motion-lift) * -1));
+    box-shadow: 0 18px 42px rgba(6, 40, 32, 0.16);
+}
+
+.place-card:hover img,
+.card:hover img,
+.food-card:hover img,
+.food-detail-card:hover img,
+.destination-card:hover img,
+.transport-card:hover img,
+.route-card:hover img,
+.info-card:hover img,
+.culture-card:hover img,
+.gallery-item:hover img,
+.feature-card:hover img,
+.booking-card:hover img,
+.payment-card:hover img,
+.service-card:hover img,
+.team-card:hover img,
+.places-grid > *:hover img {
+    transform: scale(1.035);
+}
+
+[data-animate] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity var(--motion-slow) var(--motion-ease), transform var(--motion-slow) var(--motion-ease);
+    transition-delay: var(--motion-delay, 0ms);
+}
+
+[data-animate="fade"] {
+    transform: none;
+}
+
+[data-animate="fade-left"] {
+    transform: translateX(24px);
+}
+
+[data-animate="fade-right"] {
+    transform: translateX(-24px);
+}
+
+[data-animate].is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+[data-stagger] > * {
+    transition-delay: var(--motion-delay, 0ms);
+}
+
+.hero,
+header,
+.main-header,
+.content-container > h1,
+.content-container > h2,
+section > h1,
+section > h2 {
+    animation: softTitleIn 720ms var(--motion-ease) both;
+}
+
+@keyframes softTitleIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    body,
+    [data-animate] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
